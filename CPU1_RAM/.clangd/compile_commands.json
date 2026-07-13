@@ -1,0 +1,17 @@
+[
+   {
+      "directory" : "C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03\" -I\"C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03/device\" -I\"C:/ti/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/ti/ccs2041/ccs/tools/compiler/ti-cgt-c2000_22.6.3.LTS/include\" -DDEBUG -DCPU1 -I\"C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03/CPU1_RAM/syscfg\"",
+      "file"      : "C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03/device/F2837xD_CodeStartBranch.asm"
+   },
+   {
+      "directory" : "C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03\" -I\"C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03/device\" -I\"C:/ti/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/ti/ccs2041/ccs/tools/compiler/ti-cgt-c2000_22.6.3.LTS/include\" -DDEBUG -DCPU1 -I\"C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03/CPU1_RAM/syscfg\" -xc",
+      "file"      : "C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03/device/device.c"
+   },
+   {
+      "directory" : "C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03\" -I\"C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03/device\" -I\"C:/ti/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/ti/ccs2041/ccs/tools/compiler/ti-cgt-c2000_22.6.3.LTS/include\" -DDEBUG -DCPU1 -I\"C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03/CPU1_RAM/syscfg\" -xc",
+      "file"      : "C:/Users/Intern 3/workspace_ccstheia/recreation_of_V03/recreate.c"
+   }
+]

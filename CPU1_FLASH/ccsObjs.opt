@@ -1,0 +1,12 @@
+"./syscfg/board.obj"
+"./syscfg/c2000ware_libraries.obj"
+"./recreate.obj"
+"./device/F2837xD_CodeStartBranch.obj"
+"./device/device.obj"
+"./libraries/DCL/DCL_DF22_C1.obj"
+"./libraries/DCL/DCL_PI_C1.obj"
+"./libraries/DCL/DCL_PI_C4.obj"
+"./libraries/DCL/DCL_PI_L1.obj"
+"../2837xD_FLASH_lnk_cpu1.cmd"
+"C:/ti/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/ccs/Debug/driverlib.lib"
+-llibc.a
