@@ -55,6 +55,7 @@
 #define TTPLPFC_VBUS_TYPICAL_VOLT 		(float32_t) 380
 
 #define TTPLPFC_PFC_INDUCTOR_VALUE  ((float32_t)0.5*0.001)
+#define TTPLPFC_NON_LINEAR_V_LOOP_KP_MULTIPLIER ((float32_t) 5.0)
 
 //
 //B5--> ADC related
@@ -65,7 +66,7 @@
 #define TTPLPFC_VACL_ADC_PIN             ADC_CH_ADCIN5
 #define TTPLPFC_VACL_ADC_TRIG_SOURCE_1   ADC_TRIGGER_EPWM3_SOCA
 #define TTPLPFC_VACL_ADC_TRIG_SOURCE_2   ADC_TRIGGER_EPWM3_SOCA
-#define TTPLPFC_VACL_ADC_ACQPS_SYS_CLKS  20
+#define TTPLPFC_VACL_ADC_ACQPS_SYS_CLKS  40
 #define TTPLPFC_VACL_ADCRESULTREGBASE    ADCBRESULT_BASE
 
 
@@ -78,7 +79,7 @@
 #define TTPLPFC_IL_ADC_PIN              ADC_CH_ADCIN5
 #define TTPLPFC_IL_ADC_TRIG_SOURCE_1    ADC_TRIGGER_EPWM3_SOCA
 #define TTPLPFC_IL_ADC_TRIG_SOURCE_2    ADC_TRIGGER_EPWM3_SOCA
-#define TTPLPFC_IL_ADC_ACQPS_SYS_CLKS   20
+#define TTPLPFC_IL_ADC_ACQPS_SYS_CLKS   40
 #define TTPLPFC_IL_ADCRESULTREGBASE     ADCCRESULT_BASE
 
 //
@@ -90,7 +91,7 @@
 #define TTPLPFC_VBUS_ADC_PIN            ADC_CH_ADCIN5
 #define TTPLPFC_VBUS_ADC_TRIG_SOURCE_1  ADC_TRIGGER_EPWM3_SOCA
 #define TTPLPFC_VBUS_ADC_TRIG_SOURCE_2  ADC_TRIGGER_EPWM3_SOCA
-#define TTPLPFC_VBUS_ADC_ACQPS_SYS_CLKS 20
+#define TTPLPFC_VBUS_ADC_ACQPS_SYS_CLKS 40
 #define TTPLPFC_VBUS_ADCRESULTREGBASE   ADCARESULT_BASE
 
 //
@@ -322,6 +323,7 @@ extern float32_t TTPLPFC_guiACFreq_Hz;
 extern float32_t TTPLPFC_guiPrms_W;
 extern float32_t TTPLPFC_guiIrms_Amps;
 extern volatile float32_t TTPLPFC_guiVrms_Volts;
+extern volatile float32_t TTPLPFC_guiVrms_Volts_pu;
 extern float32_t TTPLPFC_guiVavg_Volts;
 extern float32_t TTPLPFC_guiFreqAvg_Hz;
 extern float32_t TTPLPFC_guiVema_Volts;
@@ -519,13 +521,14 @@ static inline void TTPLPFC_runCurrentLoop()
     if(TTPLPFC_closeGiLoop == 1)
     {
 
-        // TTPLPFC_gi_out = GI_RUN((DCL_PI *)&TTPLPFC_gi,
-        //                         TTPLPFC_ac_cur_sensed_pu,
-        //                         TTPLPFC_ac_cur_ref_inst_pu);
+        TTPLPFC_gi_out = GI_RUN((DCL_PI *)&TTPLPFC_gi,
+                                TTPLPFC_ac_cur_sensed_pu,
+                                TTPLPFC_ac_cur_ref_inst_pu);
 
-        // float32_t ideal_ac_vol_pu = (TTPLPFC_vACRmsMeasAvg_pu * 1.4142135f) * TTPLPFC_spll_sine;
+        // float32_t ideal_ac_vol_pu = ( TTPLPFC_guiVrms_Volts * 1.4142135f) * TTPLPFC_spll_sine;
 
-        TTPLPFC_dutyPU = ( (TTPLPFC_ac_vol_sensed_pu *
+
+        TTPLPFC_dutyPU = ( TTPLPFC_gi_out + (TTPLPFC_ac_vol_sensed_pu *
                             (float32_t)TTPLPFC_VAC_MAX_SENSE_VOLT /
                             (float32_t)TTPLPFC_VDCBUS_MAX_SENSE_VOLT)
                             - TTPLPFC_inductor_voltage_drop_feedforward )
@@ -880,6 +883,73 @@ static inline void TTPLPFC_acCurrentRef()
     TTPLPFC_ac_cur_ref_inst_prev_pu = TTPLPFC_ac_cur_ref_inst_pu;
 }
 
+#pragma FUNC_ALWAYS_INLINE(TTPLPFC_runVoltageLoop)
+static inline void TTPLPFC_runVoltageLoop()
+{
+    if(TTPLPFC_closeGvLoop == 1)
+    {
+        if(fabsf(TTPLPFC_vBusRef_pu - TTPLPFC_vBusRefSlewed_pu) > 0.0001f)
+        {
+            if(TTPLPFC_vBusRef_pu > TTPLPFC_vBusRefSlewed_pu)
+            {
+                TTPLPFC_vBusRefSlewed_pu = TTPLPFC_vBusRefSlewed_pu + 0.0001f;
+            }
+            else
+            {
+                TTPLPFC_vBusRefSlewed_pu = TTPLPFC_vBusRefSlewed_pu - 0.0001f;
+            }
+        }
+        else
+        {
+            TTPLPFC_vBusRefSlewed_pu = TTPLPFC_vBusRef_pu;
+        }
+        TTPLPFC_nonLinearVoltageLoopFlag = 0;
+    }
+
+    if(TTPLPFC_closeGvLoop == 1)
+    {
+        if(TTPLPFC_firstTimeGvLoop == 1)
+        {
+            TTPLPFC_vBusRefSlewed_pu = TTPLPFC_vBus_sensed_pu;
+            TTPLPFC_firstTimeGvLoop = 0;
+        }
+
+        TTPLPFC_vBusError_pu = fabsf(TTPLPFC_vBusRefSlewed_pu
+                                     - TTPLPFC_vBus_sensedFiltered_notch2);
+
+        if(TTPLPFC_nonLinearVoltageLoopFlag == 0)
+        {
+            TTPLPFC_gv.Kp = TTPLPFC_GV_PI_KP;
+            TTPLPFC_gv.Ki = TTPLPFC_GV_PI_KI;
+        }
+        else
+        {
+            if(TTPLPFC_vBusError_pu > 0.005f)
+            {
+                if(TTPLPFC_gv.Kp < (
+                        TTPLPFC_NON_LINEAR_V_LOOP_KP_MULTIPLIER
+                        * TTPLPFC_GV_PI_KP))
+                {
+                    TTPLPFC_gv.Kp = TTPLPFC_gv.Kp + 0.05f;
+                }
+            }
+            else if(TTPLPFC_vBusError_pu < 0.001f)
+            {
+                if(TTPLPFC_gv.Kp > TTPLPFC_GV_PI_KP)
+                {
+                    TTPLPFC_gv.Kp = TTPLPFC_gv.Kp - 0.05f;
+                }
+            }
+        }
+         
+        TTPLPFC_gv_out = GV_RUN((DCL_PI *)&TTPLPFC_gv, TTPLPFC_vBusRefSlewed_pu,
+                                TTPLPFC_vBus_sensedFiltered_notch2);
+
+
+        TTPLPFC_ac_cur_ref_pu = TTPLPFC_gv_out * TTPLPFC_vBusAvg_pu / (TTPLPFC_guiVrms_Volts_pu);
+        // TTPLPFC_ac_cur_ref_pu = 0.02 ;
+    }
+}
 
 #pragma FUNC_ALWAYS_INLINE(TTPLPFC_overVoltageProtection)
 static inline void  TTPLPFC_overVoltageProtection()

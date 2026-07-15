@@ -21,6 +21,7 @@ uint16_t RamfuncsRunStart;
 volatile float32_t TTPLPFC_guiVbus_Volts;
 float32_t TTPLPFC_guiVbusMax_Volts;
 volatile float32_t TTPLPFC_guiVrms_Volts;
+volatile float32_t TTPLPFC_guiVrms_Volts_pu;
 float32_t TTPLPFC_guiACFreq_Hz;
 float32_t TTPLPFC_guiPrms_W;
 float32_t TTPLPFC_guiIrms_Amps;
@@ -144,11 +145,8 @@ volatile int16_t TTPLPFC_initializationFlag;
 
 // // // ADC timer_isr variables
 volatile float32_t temp_sum_squares_ac_pu = 0.0f;    // Changed to float to avoid casting in ISR
-
 volatile float32_t sum_squares_ac_pu = 0.0f;      // Changed to float
-
 volatile uint16_t sample_counter = 0;
-
 volatile bool data_ready_flag = false;
 
 
@@ -242,10 +240,10 @@ void main(void)
     //
     // note the value below is determined by looking at the DC component
     //
-    TTPLPFC_iLMeasOffset_pu = 0.50f; //5
-    TTPLPFC_vACLMeasOffset_pu = 0.50f; //2
+    // TTPLPFC_iLMeasOffset_pu = 0.50f; //5
+    // TTPLPFC_vACLMeasOffset_pu = 0.50f; //2
 
-    // TTPLPFC_HAL_setupBoardProtection(TTPLPFC_LOW_FREQ_PWM_BASE, TTPLPFC_HIGH_FREQ_PWM_BASE, TTPLPFC_IL_TRIP_LIMIT_AMPS, TTPLPFC_IL_MAX_SENSE_AMPS); // board protection will do at the end
+    TTPLPFC_HAL_setupBoardProtection(TTPLPFC_LOW_FREQ_PWM_BASE, TTPLPFC_HIGH_FREQ_PWM_BASE, TTPLPFC_IL_TRIP_LIMIT_AMPS, TTPLPFC_IL_MAX_SENSE_AMPS); // board protection will do at the end
     TTPLPFC_HAL_setPinsAsPWM();
     TTPLPFC_HAL_setupInterrupt();
 
@@ -290,7 +288,7 @@ __interrupt void ISR1(void)
     TTPLPFC_SPLL();
     TTPLPFC_runCurrentLoop();
     TTPLPFC_pwmDriver(); 
-    TTPLPFC_dutyPU = 0.5f ;
+    // TTPLPFC_dutyPU = 0.5f ;
     TTPLPFC_HAL_updatePWM(TTPLPFC_HIGH_FREQ_PWM_BASE, TTPLPFC_dutyPU, TTPLPFC_phase2ScaleFactor);//here you are
     
     //starting of close loop feed forward term
@@ -358,7 +356,7 @@ __interrupt void ISR2(void)
     TTPLPFC_vBus_sensedFiltered_notch1 = NOTCH_2P2Z_RUN(&TTPLPFC_notch1, TTPLPFC_vBusMeasFiltered_pu);
     TTPLPFC_vBus_sensedFiltered_notch2 = NOTCH_2P2Z_RUN(&TTPLPFC_notch2, TTPLPFC_vBus_sensedFiltered_notch1);
 
-    // TTPLPFC_runVoltageLoop();
+    TTPLPFC_runVoltageLoop();
     //the Exponential Moving Average (EMA). It is also known as a First-Order IIR (Infinite Impulse Response) Low-Pass Filter
     EMAVG_MACRO(TTPLPFC_vBus_sensedFiltered_notch2,
                 TTPLPFC_vBusAvg_pu, (float32_t)0.001056); //previous value is (float32_t)0.000528 equation alpha = (2*pi*Fc)/Fsw
@@ -374,7 +372,8 @@ __interrupt void ISR2(void)
         data_ready_flag = false;
         // Calculate RMS
        // Using the double-underscore intrinsic forces the TMU hardware instruction!
-        TTPLPFC_guiVrms_Volts = __sqrt(sum_squares_ac_pu * 0.001f) * TTPLPFC_VAC_MAX_SENSE_VOLT; 
+        TTPLPFC_guiVrms_Volts_pu = __sqrt(sum_squares_ac_pu * 0.001f) ;
+        TTPLPFC_guiVrms_Volts =TTPLPFC_guiVrms_Volts_pu * TTPLPFC_VAC_MAX_SENSE_VOLT;
     }
 
     TTPLPFC_guiVbus_Volts = TTPLPFC_vBus_sensedFiltered_notch2 * TTPLPFC_VDCBUS_MAX_SENSE_VOLT;
@@ -570,7 +569,7 @@ void TTPLPFC_calibrateOffset(volatile float32_t *ac_sensedOffset,
 {
     int16_t offsetCalCounter = 0;
 
-    EPWM_setCounterCompareValue(TTPLPFC_C28x_CONTROLISR_INTERRUPT_TRIG_PWM_BASE, EPWM_COUNTER_COMPARE_B, 25);
+    EPWM_setCounterCompareValue(TTPLPFC_C28x_CONTROLISR_INTERRUPT_TRIG_PWM_BASE, EPWM_COUNTER_COMPARE_B, 100);
     EPWM_setInterruptSource(TTPLPFC_C28x_CONTROLISR_INTERRUPT_TRIG_PWM_BASE, EPWM_INT_TBCTR_D_CMPB);
     EPWM_setInterruptEventCount(TTPLPFC_C28x_CONTROLISR_INTERRUPT_TRIG_PWM_BASE, TTPLPFC_CNTRL_ISR_FREQ_RATIO);
     EPWM_enableInterrupt(TTPLPFC_C28x_CONTROLISR_INTERRUPT_TRIG_PWM_BASE);
@@ -650,7 +649,7 @@ void TTPLPFC_HAL_setupTrigForADC(uint32_t base)
     //
     // set duty 0% initially
     //
-    EPWM_setCounterCompareValue(base, EPWM_COUNTER_COMPARE_B, 25);
+    EPWM_setCounterCompareValue(base, EPWM_COUNTER_COMPARE_B, 100);
 
     //
     // Generate pulse on 1st even
@@ -884,7 +883,7 @@ void TTPLPFC_HAL_setupInterrupt(void)
             TTPLPFC_C28x_INSTRUMENTATION_INTERRUPT_TRIG_CPUTIMER_BASE);
 
     Interrupt_register(TTPLPFC_C28x_CONTROLISR_INTERRUPT, &ISR1);
-    EPWM_setCounterCompareValue(TTPLPFC_C28x_CONTROLISR_INTERRUPT_TRIG_PWM_BASE, EPWM_COUNTER_COMPARE_B, 25);
+    EPWM_setCounterCompareValue(TTPLPFC_C28x_CONTROLISR_INTERRUPT_TRIG_PWM_BASE, EPWM_COUNTER_COMPARE_B, 100);
     EPWM_setInterruptSource(TTPLPFC_C28x_CONTROLISR_INTERRUPT_TRIG_PWM_BASE, EPWM_INT_TBCTR_D_CMPB);
     EPWM_setInterruptEventCount(TTPLPFC_C28x_CONTROLISR_INTERRUPT_TRIG_PWM_BASE, TTPLPFC_CNTRL_ISR_FREQ_RATIO);
     EPWM_enableInterrupt(TTPLPFC_C28x_CONTROLISR_INTERRUPT_TRIG_PWM_BASE);
@@ -1030,8 +1029,8 @@ void TTPLPFC_autoStart()
 
             DINT;
 
-            // CMPSS_clearFilterLatchHigh(TTPLPFC_BOARD_PROTECTION_IL_CMPSS_BASE);
-            // CMPSS_clearFilterLatchLow(TTPLPFC_BOARD_PROTECTION_IL_CMPSS_BASE);
+            CMPSS_clearFilterLatchHigh(TTPLPFC_BOARD_PROTECTION_IL_CMPSS_BASE);
+            CMPSS_clearFilterLatchLow(TTPLPFC_BOARD_PROTECTION_IL_CMPSS_BASE);
             // clear all the configured trip sources for the PWM module
             EPWM_clearTripZoneFlag(TTPLPFC_LOW_FREQ_PWM_BASE, ( EPWM_TZ_INTERRUPT_OST | EPWM_TZ_INTERRUPT_CBC | EPWM_TZ_INTERRUPT_DCAEVT1 ));
             EPWM_clearTripZoneFlag(TTPLPFC_HIGH_FREQ_PWM_BASE, ( EPWM_TZ_INTERRUPT_OST | EPWM_TZ_INTERRUPT_CBC | EPWM_TZ_INTERRUPT_DCAEVT1 ));

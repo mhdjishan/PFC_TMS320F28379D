@@ -1,7 +1,7 @@
 ******************************************************************************
              TMS320C2000 Linker PC v22.6.3                     
 ******************************************************************************
->> Linked Mon Jul 13 18:48:20 2026
+>> Linked Tue Jul 14 16:58:21 2026
 
 OUTPUT FILE NAME:   <recreation_of_V03.out>
 ENTRY POINT SYMBOL: "code_start"  address: 00080000
@@ -13,7 +13,7 @@ MEMORY CONFIGURATION
 ----------------------  --------  ---------  --------  --------  ----  --------
 PAGE 0:
   RAMM0                 00000123   000002dd  00000000  000002dd  RWIX
-  RAMLS012              00008000   00001800  00000921  00000edf  RWIX
+  RAMLS012              00008000   00001800  00000a01  00000dff  RWIX
   RAMLS3                00009800   00000800  00000000  00000800  RWIX
   RAMLS4                0000a000   00000800  00000000  00000800  RWIX
   RAMD0                 0000b000   00000800  00000000  00000800  RWIX
@@ -21,9 +21,9 @@ PAGE 0:
   RAMGS15               0001b000   00000ff8  00000000  00000ff8  RWIX
   BEGIN                 00080000   00000002  00000002  00000000  RWIX
   FLASHA                00080002   00001ffe  00000000  00001ffe  RWIX
-  FLASHB                00082000   00002000  00001b06  000004fa  RWIX
+  FLASHB                00082000   00002000  00001b14  000004ec  RWIX
   FLASHC                00084000   00002000  00000000  00002000  RWIX
-  FLASHD                00086000   00002000  00000921  000016df  RWIX
+  FLASHD                00086000   00002000  00000a01  000015ff  RWIX
   FLASHE                00088000   00008000  00000000  00008000  RWIX
   FLASHF                00090000   00008000  000003bd  00007c43  RWIX
   FLASHG                00098000   00008000  00000000  00008000  RWIX
@@ -68,11 +68,11 @@ codestart
 *          0    00080000    00000002     
                   00080000    00000002     F2837xD_CodeStartBranch.obj (codestart)
 
-.cinit     0    00083af0    0000001c     
-                  00083af0    0000000a     (.cinit..data.load) [load image, compression = lzss]
-                  00083afa    00000006     (__TI_handler_table)
-                  00083b00    00000004     (.cinit..bss.load) [load image, compression = zero_init]
-                  00083b04    00000008     (__TI_cinit_table)
+.cinit     0    00083af8    0000001c     
+                  00083af8    0000000a     (.cinit..data.load) [load image, compression = lzss]
+                  00083b02    00000006     (__TI_handler_table)
+                  00083b08    00000004     (.cinit..bss.load) [load image, compression = zero_init]
+                  00083b0c    00000008     (__TI_cinit_table)
 
 .stack     1    00000400    00000100     UNINITIALIZED
                   00000400    00000100     --HOLE--
@@ -105,20 +105,24 @@ codestart
                   0009035e    0000005f                        : cmpss.obj (.const:.string)
 
 .TI.ramfunc 
-*          0    00086000    00000921     RUN ADDR = 00008000
-                  00086000    000007c9     recreate.obj (.TI.ramfunc:retain)
-                  000867c9    00000043     driverlib_eabi.lib : flash.obj (.TI.ramfunc:Flash_initModule)
-                  0008680c    0000002c                        : flash.obj (.TI.ramfunc:Flash_setBankPowerMode)
-                  00086838    00000024                        : flash.obj (.TI.ramfunc:Flash_setWaitstates)
-                  0008685c    0000001d                        : flash.obj (.TI.ramfunc:Flash_setPumpPowerMode)
-                  00086879    00000018                        : flash.obj (.TI.ramfunc:Flash_disableCache)
-                  00086891    00000018                        : flash.obj (.TI.ramfunc:Flash_disablePrefetch)
-                  000868a9    00000017                        : flash.obj (.TI.ramfunc:Flash_enableCache)
-                  000868c0    00000017                        : flash.obj (.TI.ramfunc:Flash_enablePrefetch)
-                  000868d7    00000016                        : flash.obj (.TI.ramfunc:Flash_enableECC)
-                  000868ed    00000004                        : sysctl.obj (.TI.ramfunc)
-                  000868f1    00000001     --HOLE-- [fill = 0]
-                  000868f2    0000002f     DCL_DF22_C1.obj (dclfuncs)
+*          0    00086000    00000a01     RUN ADDR = 00008000
+                  00086000    0000084b     recreate.obj (.TI.ramfunc:retain)
+                  0008684b    00000043     driverlib_eabi.lib : flash.obj (.TI.ramfunc:Flash_initModule)
+                  0008688e    0000002c                        : flash.obj (.TI.ramfunc:Flash_setBankPowerMode)
+                  000868ba    00000024                        : flash.obj (.TI.ramfunc:Flash_setWaitstates)
+                  000868de    0000001d                        : flash.obj (.TI.ramfunc:Flash_setPumpPowerMode)
+                  000868fb    00000018                        : flash.obj (.TI.ramfunc:Flash_disableCache)
+                  00086913    00000018                        : flash.obj (.TI.ramfunc:Flash_disablePrefetch)
+                  0008692b    00000017                        : flash.obj (.TI.ramfunc:Flash_enableCache)
+                  00086942    00000017                        : flash.obj (.TI.ramfunc:Flash_enablePrefetch)
+                  00086959    00000016                        : flash.obj (.TI.ramfunc:Flash_enableECC)
+                  0008696f    00000004                        : sysctl.obj (.TI.ramfunc)
+                  00086973    00000001     --HOLE-- [fill = 0]
+                  00086974    00000037     DCL_PI_C1.obj (dclfuncs)
+                  000869ab    00000001     --HOLE-- [fill = 0]
+                  000869ac    0000002f     DCL_DF22_C1.obj (dclfuncs)
+                  000869db    00000001     --HOLE-- [fill = 0]
+                  000869dc    00000025     DCL_PI_C4.obj (dclfuncs)
 
 GETBUFFER 
 *          0    0003f800    00000000     DSECT
@@ -129,75 +133,75 @@ GETWRITEIDX
 PUTREADIDX 
 *          0    0003f800    00000000     DSECT
 
-.text      0    00082000    00001aea     
-                  00082000    00000de4     recreate.obj (.text)
-                  00082de4    00000348     device.obj (.text)
-                  0008312c    00000209     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_setClock)
-                  00083335    00000090                        : sysctl.obj (.text:SysCtl_selectXTAL)
-                  000833c5    00000088     rts2800_fpu32_eabi.lib : fs_div28.asm.obj (.text)
-                  0008344d    00000068     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_getDeviceParametric)
-                  000834b5    00000062     rts2800_fpu32_eabi.lib : s_tanf.c.obj (.text)
-                  00083517    00000052     driverlib_eabi.lib : gpio.obj (.text:GPIO_setPadConfig)
-                  00083569    00000051                        : sysctl.obj (.text:SysCtl_getClock)
-                  000835ba    00000048                        : sysctl.obj (.text:SysCtl_selectOscSource)
-                  00083602    0000003d                        : interrupt.obj (.text:Interrupt_initModule)
-                  0008363f    00000038                        : cmpss.obj (.text:CMPSS_configFilterHigh)
-                  00083677    00000038                        : cmpss.obj (.text:CMPSS_configFilterLow)
-                  000836af    00000037                        : gpio.obj (.text:GPIO_setControllerCore)
-                  000836e6    00000037                        : gpio.obj (.text:GPIO_setPinConfig)
-                  0008371d    00000037                        : gpio.obj (.text:GPIO_setQualificationMode)
-                  00083754    00000037                        : interrupt.obj (.text:Interrupt_enable)
-                  0008378b    00000031                        : gpio.obj (.text:GPIO_setDirectionMode)
-                  000837bc    0000002f                        : xbar.obj (.text:XBAR_setEPWMMuxConfig)
-                  000837eb    0000002e     rts2800_fpu32_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss)
-                  00083819    0000002b     driverlib_eabi.lib : cmpss.obj (.text:CMPSS_isBaseValid)
-                  00083844    0000002b     rts2800_fpu32_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
-                  0008386f    00000029                            : exit.c.obj (.text)
-                  00083898    00000028     driverlib_eabi.lib : sysctl.obj (.text:CPUTimer_selectClockSource)
-                  000838c0    00000026                        : flash.obj (.text:Flash_setBankPowerUpDelay)
-                  000838e6    0000001f                        : sysctl.obj (.text:CPUTimer_getTimerOverflowStatus)
-                  00083905    0000001e                        : interrupt.obj (.text:Interrupt_initVectorTable)
-                  00083923    0000001d     rts2800_fpu32_eabi.lib : memcpy.c.obj (.text)
-                  00083940    0000001a     driverlib_eabi.lib : sysctl.obj (.text:CPUTimer_startTimer)
-                  0008395a    0000001a                        : sysctl.obj (.text:SysCtl_getLowSpeedClock)
-                  00083974    00000017                        : cputimer.obj (.text:CPUTimer_isBaseValid)
-                  0008398b    00000017                        : sysctl.obj (.text:CPUTimer_isBaseValid)
-                  000839a2    00000017     rts2800_fpu32_eabi.lib : boot28.asm.obj (.text)
-                  000839b9    00000016     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_defaultHandler)
-                  000839cf    00000014                        : sysctl.obj (.text:CPUTimer_stopTimer)
-                  000839e3    00000013                        : cputimer.obj (.text:CPUTimer_setEmulationMode)
-                  000839f6    00000012                        : sysctl.obj (.text:CPUTimer_clearOverflowFlag)
-                  00083a08    00000012                        : sysctl.obj (.text:CPUTimer_disableInterrupt)
-                  00083a1a    00000011                        : sysctl.obj (.text:CPUTimer_setPeriod)
-                  00083a2b    00000010                        : flash.obj (.text:Flash_isCtrlBaseValid)
-                  00083a3b    00000010                        : flash.obj (.text:Flash_isECCBaseValid)
-                  00083a4b    0000000f                        : sysctl.obj (.text:SysCtl_pollCpuTimer)
-                  00083a5a    0000000e                        : gpio.obj (.text:GPIO_isPinValid)
-                  00083a68    0000000d                        : interrupt.obj (.text:Interrupt_disableGlobal)
-                  00083a75    0000000d                        : interrupt.obj (.text:Interrupt_enableGlobal)
-                  00083a82    0000000d     rts2800_fpu32_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
-                  00083a8f    0000000c                            : args_main.c.obj (.text)
-                  00083a9b    0000000b     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_isMCDClockFailureDetected)
-                  00083aa6    0000000a                        : interrupt.obj (.text:Interrupt_illegalOperationHandler)
-                  00083ab0    0000000a                        : interrupt.obj (.text:Interrupt_nmiHandler)
-                  00083aba    00000009                        : sysctl.obj (.text:SysCtl_serviceWatchdog)
-                  00083ac3    00000009     rts2800_fpu32_eabi.lib : _lock.c.obj (.text)
-                  00083acc    00000008     F2837xD_CodeStartBranch.obj (.text)
-                  00083ad4    00000008     rts2800_fpu32_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none)
-                  00083adc    00000007     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_resetMCD)
-                  00083ae3    00000003     board.obj (.text)
-                  00083ae6    00000002     rts2800_fpu32_eabi.lib : pre_init.c.obj (.text)
-                  00083ae8    00000001     c2000ware_libraries.obj (.text)
-                  00083ae9    00000001     rts2800_fpu32_eabi.lib : startup.c.obj (.text)
+.text      0    00082000    00001af8     
+                  00082000    00000df2     recreate.obj (.text)
+                  00082df2    00000348     device.obj (.text)
+                  0008313a    00000209     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_setClock)
+                  00083343    00000090                        : sysctl.obj (.text:SysCtl_selectXTAL)
+                  000833d3    00000088     rts2800_fpu32_eabi.lib : fs_div28.asm.obj (.text)
+                  0008345b    00000068     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_getDeviceParametric)
+                  000834c3    00000062     rts2800_fpu32_eabi.lib : s_tanf.c.obj (.text)
+                  00083525    00000052     driverlib_eabi.lib : gpio.obj (.text:GPIO_setPadConfig)
+                  00083577    00000051                        : sysctl.obj (.text:SysCtl_getClock)
+                  000835c8    00000048                        : sysctl.obj (.text:SysCtl_selectOscSource)
+                  00083610    0000003d                        : interrupt.obj (.text:Interrupt_initModule)
+                  0008364d    00000038                        : cmpss.obj (.text:CMPSS_configFilterHigh)
+                  00083685    00000038                        : cmpss.obj (.text:CMPSS_configFilterLow)
+                  000836bd    00000037                        : gpio.obj (.text:GPIO_setControllerCore)
+                  000836f4    00000037                        : gpio.obj (.text:GPIO_setPinConfig)
+                  0008372b    00000037                        : gpio.obj (.text:GPIO_setQualificationMode)
+                  00083762    00000037                        : interrupt.obj (.text:Interrupt_enable)
+                  00083799    00000031                        : gpio.obj (.text:GPIO_setDirectionMode)
+                  000837ca    0000002f                        : xbar.obj (.text:XBAR_setEPWMMuxConfig)
+                  000837f9    0000002e     rts2800_fpu32_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  00083827    0000002b     driverlib_eabi.lib : cmpss.obj (.text:CMPSS_isBaseValid)
+                  00083852    0000002b     rts2800_fpu32_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  0008387d    00000029                            : exit.c.obj (.text)
+                  000838a6    00000028     driverlib_eabi.lib : sysctl.obj (.text:CPUTimer_selectClockSource)
+                  000838ce    00000026                        : flash.obj (.text:Flash_setBankPowerUpDelay)
+                  000838f4    0000001f                        : sysctl.obj (.text:CPUTimer_getTimerOverflowStatus)
+                  00083913    0000001e                        : interrupt.obj (.text:Interrupt_initVectorTable)
+                  00083931    0000001d     rts2800_fpu32_eabi.lib : memcpy.c.obj (.text)
+                  0008394e    0000001a     driverlib_eabi.lib : sysctl.obj (.text:CPUTimer_startTimer)
+                  00083968    0000001a                        : sysctl.obj (.text:SysCtl_getLowSpeedClock)
+                  00083982    00000017                        : cputimer.obj (.text:CPUTimer_isBaseValid)
+                  00083999    00000017                        : sysctl.obj (.text:CPUTimer_isBaseValid)
+                  000839b0    00000017     rts2800_fpu32_eabi.lib : boot28.asm.obj (.text)
+                  000839c7    00000016     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_defaultHandler)
+                  000839dd    00000014                        : sysctl.obj (.text:CPUTimer_stopTimer)
+                  000839f1    00000013                        : cputimer.obj (.text:CPUTimer_setEmulationMode)
+                  00083a04    00000012                        : sysctl.obj (.text:CPUTimer_clearOverflowFlag)
+                  00083a16    00000012                        : sysctl.obj (.text:CPUTimer_disableInterrupt)
+                  00083a28    00000011                        : sysctl.obj (.text:CPUTimer_setPeriod)
+                  00083a39    00000010                        : flash.obj (.text:Flash_isCtrlBaseValid)
+                  00083a49    00000010                        : flash.obj (.text:Flash_isECCBaseValid)
+                  00083a59    0000000f                        : sysctl.obj (.text:SysCtl_pollCpuTimer)
+                  00083a68    0000000e                        : gpio.obj (.text:GPIO_isPinValid)
+                  00083a76    0000000d                        : interrupt.obj (.text:Interrupt_disableGlobal)
+                  00083a83    0000000d                        : interrupt.obj (.text:Interrupt_enableGlobal)
+                  00083a90    0000000d     rts2800_fpu32_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
+                  00083a9d    0000000c                            : args_main.c.obj (.text)
+                  00083aa9    0000000b     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_isMCDClockFailureDetected)
+                  00083ab4    0000000a                        : interrupt.obj (.text:Interrupt_illegalOperationHandler)
+                  00083abe    0000000a                        : interrupt.obj (.text:Interrupt_nmiHandler)
+                  00083ac8    00000009                        : sysctl.obj (.text:SysCtl_serviceWatchdog)
+                  00083ad1    00000009     rts2800_fpu32_eabi.lib : _lock.c.obj (.text)
+                  00083ada    00000008     F2837xD_CodeStartBranch.obj (.text)
+                  00083ae2    00000008     rts2800_fpu32_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none)
+                  00083aea    00000007     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_resetMCD)
+                  00083af1    00000003     board.obj (.text)
+                  00083af4    00000002     rts2800_fpu32_eabi.lib : pre_init.c.obj (.text)
+                  00083af6    00000001     c2000ware_libraries.obj (.text)
+                  00083af7    00000001     rts2800_fpu32_eabi.lib : startup.c.obj (.text)
 
 MODULE SUMMARY
 
        Module                        code    ro data   rw data
        ------                        ----    -------   -------
     .\
-       recreate.obj                  7542    190       360    
+       recreate.obj                  7816    190       360    
     +--+-----------------------------+-------+---------+---------+
-       Total:                        7542    190       360    
+       Total:                        7816    190       360    
                                                               
     .\device\
        device.obj                    840     0         6      
@@ -206,9 +210,11 @@ MODULE SUMMARY
        Total:                        850     0         6      
                                                               
     .\libraries\DCL\
+       DCL_PI_C1.obj                 110     0         0      
        DCL_DF22_C1.obj               94      0         0      
+       DCL_PI_C4.obj                 74      0         0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        94      0         0      
+       Total:                        278     0         0      
                                                               
     .\syscfg\
        board.obj                     3       0         0      
@@ -247,19 +253,19 @@ MODULE SUMMARY
        Stack:                        0       0         256    
        Linker Generated:             0       28        0      
     +--+-----------------------------+-------+---------+---------+
-       Grand Total:                  11564   984       632    
+       Grand Total:                  12022   984       632    
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 00083b04 records: 2, size/record: 4, table size: 8
-	.data: load addr=00083af0, load size=0000000a bytes, run addr=0000a95e, run size=0000001a bytes, compression=lzss
-	.bss: load addr=00083b00, load size=00000004 bytes, run addr=0000a800, run size=0000015e bytes, compression=zero_init
+__TI_cinit_table @ 00083b0c records: 2, size/record: 4, table size: 8
+	.data: load addr=00083af8, load size=0000000a bytes, run addr=0000a95e, run size=0000001a bytes, compression=lzss
+	.bss: load addr=00083b08, load size=00000004 bytes, run addr=0000a800, run size=0000015e bytes, compression=zero_init
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 00083afa records: 3, size/record: 2, table size: 6
+__TI_handler_table @ 00083b02 records: 3, size/record: 2, table size: 6
 	index: 0, handler: __TI_zero_init
 	index: 1, handler: __TI_decompress_lzss
 	index: 2, handler: __TI_decompress_none
@@ -279,82 +285,83 @@ address     data page           name
 0000a808     2a0 (0000a800)     TTPLPFC_guiVbus_Volts
 0000a80a     2a0 (0000a800)     TTPLPFC_guiVbusMax_Volts
 0000a80c     2a0 (0000a800)     TTPLPFC_guiVrms_Volts
-0000a80e     2a0 (0000a800)     TTPLPFC_guiACFreq_Hz
-0000a810     2a0 (0000a800)     TTPLPFC_guiPrms_W
-0000a812     2a0 (0000a800)     TTPLPFC_guiIrms_Amps
-0000a814     2a0 (0000a800)     TTPLPFC_guiVavg_Volts
-0000a816     2a0 (0000a800)     TTPLPFC_guiFreqAvg_Hz
-0000a818     2a0 (0000a800)     TTPLPFC_guiVema_Volts
-0000a81a     2a0 (0000a800)     TTPLPFC_ac_volRmsEma_sensed_Volts
-0000a81c     2a0 (0000a800)     TTPLPFC_guiVin_Volts
-0000a81e     2a0 (0000a800)     TTPLPFC_dbRED_SetValue_ticks
-0000a820     2a0 (0000a800)     TTPLPFC_dbRED_SetValue_Temp_ticks
-0000a822     2a0 (0000a800)     TTPLPFC_dbFED_SetValue_ticks
-0000a824     2a0 (0000a800)     TTPLPFC_dbRED_Min_ticks
-0000a826     2a0 (0000a800)     TTPLPFC_dbRED_Max_ticks
-0000a828     2a0 (0000a800)     TTPLPFC_ac_cur_sensed_pu
-0000a82a     2a0 (0000a800)     TTPLPFC_iLVrefMeas_pu
-0000a82c     2a0 (0000a800)     TTPLPFC_ac_cur_ref_pu
-0000a82e     2a0 (0000a800)     TTPLPFC_iLMeasScaled_Amps
-0000a830     2a0 (0000a800)     TTPLPFC_iLMeasOffset_pu
-0000a832     2a0 (0000a800)     TTPLPFC_ac_cur_ref_inst_pu
-0000a834     2a0 (0000a800)     TTPLPFC_ac_cur_ref_inst_prev_pu
-0000a836     2a0 (0000a800)     TTPLPFC_vBus_sensed_pu
-0000a838     2a0 (0000a800)     TTPLPFC_vBusMeasOffset_pu
-0000a83a     2a0 (0000a800)     TTPLPFC_vBusRef_pu
-0000a83c     2a0 (0000a800)     TTPLPFC_vBus_sensedFiltered_notch1
-0000a83e     2a0 (0000a800)     TTPLPFC_vBus_sensedFiltered_notch2
+0000a80e     2a0 (0000a800)     TTPLPFC_guiVrms_Volts_pu
+0000a810     2a0 (0000a800)     TTPLPFC_guiACFreq_Hz
+0000a812     2a0 (0000a800)     TTPLPFC_guiPrms_W
+0000a814     2a0 (0000a800)     TTPLPFC_guiIrms_Amps
+0000a816     2a0 (0000a800)     TTPLPFC_guiVavg_Volts
+0000a818     2a0 (0000a800)     TTPLPFC_guiFreqAvg_Hz
+0000a81a     2a0 (0000a800)     TTPLPFC_guiVema_Volts
+0000a81c     2a0 (0000a800)     TTPLPFC_ac_volRmsEma_sensed_Volts
+0000a81e     2a0 (0000a800)     TTPLPFC_guiVin_Volts
+0000a820     2a0 (0000a800)     TTPLPFC_dbRED_SetValue_ticks
+0000a822     2a0 (0000a800)     TTPLPFC_dbRED_SetValue_Temp_ticks
+0000a824     2a0 (0000a800)     TTPLPFC_dbFED_SetValue_ticks
+0000a826     2a0 (0000a800)     TTPLPFC_dbRED_Min_ticks
+0000a828     2a0 (0000a800)     TTPLPFC_dbRED_Max_ticks
+0000a82a     2a0 (0000a800)     TTPLPFC_ac_cur_sensed_pu
+0000a82c     2a0 (0000a800)     TTPLPFC_iLVrefMeas_pu
+0000a82e     2a0 (0000a800)     TTPLPFC_ac_cur_ref_pu
+0000a830     2a0 (0000a800)     TTPLPFC_iLMeasScaled_Amps
+0000a832     2a0 (0000a800)     TTPLPFC_iLMeasOffset_pu
+0000a834     2a0 (0000a800)     TTPLPFC_ac_cur_ref_inst_pu
+0000a836     2a0 (0000a800)     TTPLPFC_ac_cur_ref_inst_prev_pu
+0000a838     2a0 (0000a800)     TTPLPFC_vBus_sensed_pu
+0000a83a     2a0 (0000a800)     TTPLPFC_vBusMeasOffset_pu
+0000a83c     2a0 (0000a800)     TTPLPFC_vBusRef_pu
+0000a83e     2a0 (0000a800)     TTPLPFC_vBus_sensedFiltered_notch1
 
-0000a840     2a1 (0000a840)     TTPLPFC_ac_L_sensed_pu
-0000a842     2a1 (0000a840)     TTPLPFC_ac_N_sensed_pu
-0000a844     2a1 (0000a840)     TTPLPFC_ac_vol_sensed_pu
-0000a846     2a1 (0000a840)     TTPLPFC_vACLMeasOffset_pu
-0000a848     2a1 (0000a840)     TTPLPFC_vACNMeasOffset_pu
-0000a84a     2a1 (0000a840)     TTPLPFC_vACMeasOffset_pu
-0000a84c     2a1 (0000a840)     TTPLPFC_dutyPU
-0000a84e     2a1 (0000a840)     TTPLPFC_dutyPU_DC
-0000a850     2a1 (0000a840)     TTPLPFC_thetaOffset_pu
-0000a852     2a1 (0000a840)     TTPLPFC_closeGiLoop
-0000a854     2a1 (0000a840)     TTPLPFC_closeGvLoop
-0000a856     2a1 (0000a840)     TTPLPFC_relayConnect
-0000a858     2a1 (0000a840)     TTPLPFC_autoStartSlew
-0000a85a     2a1 (0000a840)     TTPLPFC_firstTimeGvLoop
-0000a85c     2a1 (0000a840)     TTPLPFC_acSine
-0000a85e     2a1 (0000a840)     TTPLPFC_acSine_Prev
-0000a860     2a1 (0000a840)     TTPLPFC_threshold_PZC1
-0000a862     2a1 (0000a840)     TTPLPFC_threshold_PZC2
-0000a864     2a1 (0000a840)     TTPLPFC_threshold_NZC1
-0000a866     2a1 (0000a840)     TTPLPFC_threshold_NZC2
-0000a868     2a1 (0000a840)     TTPLPFC_nonLinearVoltageLoopFlag
-0000a86a     2a1 (0000a840)     TTPLPFC_vBusAvg_pu
-0000a86c     2a1 (0000a840)     TTPLPFC_vACRmsMeasAvg_pu
-0000a86e     2a1 (0000a840)     TTPLPFC_inductor_voltage_drop_feedforward
-0000a870     2a1 (0000a840)     TTPLPFC_vBusRefSlewed_pu
-0000a872     2a1 (0000a840)     TTPLPFC_guiIL_Amps
-0000a874     2a1 (0000a840)     TTPLPFC_guiPowerFactor
-0000a876     2a1 (0000a840)     TTPLPFC_guiVA_VA
-0000a878     2a1 (0000a840)     TTPLPFC_softStartDuty_ticks
-0000a87a     2a1 (0000a840)     TTPLPFC_stateSlewMax
-0000a87c     2a1 (0000a840)     TTPLPFC_softStartDeadBandFED_ticks
-0000a87e     2a1 (0000a840)     TTPLPFC_gi_out
+0000a840     2a1 (0000a840)     TTPLPFC_vBus_sensedFiltered_notch2
+0000a842     2a1 (0000a840)     TTPLPFC_ac_L_sensed_pu
+0000a844     2a1 (0000a840)     TTPLPFC_ac_N_sensed_pu
+0000a846     2a1 (0000a840)     TTPLPFC_ac_vol_sensed_pu
+0000a848     2a1 (0000a840)     TTPLPFC_vACLMeasOffset_pu
+0000a84a     2a1 (0000a840)     TTPLPFC_vACNMeasOffset_pu
+0000a84c     2a1 (0000a840)     TTPLPFC_vACMeasOffset_pu
+0000a84e     2a1 (0000a840)     TTPLPFC_dutyPU
+0000a850     2a1 (0000a840)     TTPLPFC_dutyPU_DC
+0000a852     2a1 (0000a840)     TTPLPFC_thetaOffset_pu
+0000a854     2a1 (0000a840)     TTPLPFC_closeGiLoop
+0000a856     2a1 (0000a840)     TTPLPFC_closeGvLoop
+0000a858     2a1 (0000a840)     TTPLPFC_relayConnect
+0000a85a     2a1 (0000a840)     TTPLPFC_autoStartSlew
+0000a85c     2a1 (0000a840)     TTPLPFC_firstTimeGvLoop
+0000a85e     2a1 (0000a840)     TTPLPFC_acSine
+0000a860     2a1 (0000a840)     TTPLPFC_acSine_Prev
+0000a862     2a1 (0000a840)     TTPLPFC_threshold_PZC1
+0000a864     2a1 (0000a840)     TTPLPFC_threshold_PZC2
+0000a866     2a1 (0000a840)     TTPLPFC_threshold_NZC1
+0000a868     2a1 (0000a840)     TTPLPFC_threshold_NZC2
+0000a86a     2a1 (0000a840)     TTPLPFC_nonLinearVoltageLoopFlag
+0000a86c     2a1 (0000a840)     TTPLPFC_vBusAvg_pu
+0000a86e     2a1 (0000a840)     TTPLPFC_vACRmsMeasAvg_pu
+0000a870     2a1 (0000a840)     TTPLPFC_inductor_voltage_drop_feedforward
+0000a872     2a1 (0000a840)     TTPLPFC_vBusRefSlewed_pu
+0000a874     2a1 (0000a840)     TTPLPFC_guiIL_Amps
+0000a876     2a1 (0000a840)     TTPLPFC_guiPowerFactor
+0000a878     2a1 (0000a840)     TTPLPFC_guiVA_VA
+0000a87a     2a1 (0000a840)     TTPLPFC_softStartDuty_ticks
+0000a87c     2a1 (0000a840)     TTPLPFC_stateSlewMax
+0000a87e     2a1 (0000a840)     TTPLPFC_softStartDeadBandFED_ticks
 
-0000a880     2a2 (0000a880)     TTPLPFC_gv_out
-0000a882     2a2 (0000a880)     TTPLPFC_gi_pi_ki
-0000a884     2a2 (0000a880)     TTPLPFC_board_State
-0000a886     2a2 (0000a880)     TTPLPFC_board_Status
-0000a888     2a2 (0000a880)     TTPLPFC_pwm_SwState
-0000a88a     2a2 (0000a880)     TTPLPFC_vBusMeasFiltered_pu
-0000a88c     2a2 (0000a880)     TTPLPFC_spll_sine
-0000a88e     2a2 (0000a880)     TTPLPFC_spll_cosine
-0000a890     2a2 (0000a880)     TTPLPFC_ac_sign_filtered
-0000a892     2a2 (0000a880)     TTPLPFC_vBusError_pu
-0000a894     2a2 (0000a880)     TTPLPFC_phase2ScaleFactor
-0000a896     2a2 (0000a880)     TTPLPFC_k1
-0000a898     2a2 (0000a880)     TTPLPFC_k2
-0000a89a     2a2 (0000a880)     Alpha_State_Ptr
-0000a89c     2a2 (0000a880)     A_Task_Ptr
-0000a89e     2a2 (0000a880)     B_Task_Ptr
-0000a8a0     2a2 (0000a880)     TTPLPFC_notch1
+0000a880     2a2 (0000a880)     TTPLPFC_gi_out
+0000a882     2a2 (0000a880)     TTPLPFC_gv_out
+0000a884     2a2 (0000a880)     TTPLPFC_gi_pi_ki
+0000a886     2a2 (0000a880)     TTPLPFC_board_State
+0000a888     2a2 (0000a880)     TTPLPFC_board_Status
+0000a88a     2a2 (0000a880)     TTPLPFC_pwm_SwState
+0000a88c     2a2 (0000a880)     TTPLPFC_vBusMeasFiltered_pu
+0000a88e     2a2 (0000a880)     TTPLPFC_spll_sine
+0000a890     2a2 (0000a880)     TTPLPFC_spll_cosine
+0000a892     2a2 (0000a880)     TTPLPFC_ac_sign_filtered
+0000a894     2a2 (0000a880)     TTPLPFC_vBusError_pu
+0000a896     2a2 (0000a880)     TTPLPFC_phase2ScaleFactor
+0000a898     2a2 (0000a880)     TTPLPFC_k1
+0000a89a     2a2 (0000a880)     TTPLPFC_k2
+0000a89c     2a2 (0000a880)     Alpha_State_Ptr
+0000a89e     2a2 (0000a880)     A_Task_Ptr
+0000a8a0     2a2 (0000a880)     B_Task_Ptr
+0000a8a2     2a2 (0000a880)     TTPLPFC_notch1
 
 0000a8c0     2a3 (0000a8c0)     TTPLPFC_notch2
 0000a8d2     2a3 (0000a8c0)     TTPLPFC_gi
@@ -385,204 +392,207 @@ GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name
 
 page  address   name                                     
 ----  -------   ----                                     
-0     0008296e  A0                                       
-0     00082968  A1                                       
-1     0000a89c  A_Task_Ptr                               
-1     0000a89a  Alpha_State_Ptr                          
-0     00082986  B0                                       
-0     00082962  B1                                       
-0     0008295a  B2                                       
-0     000827ad  B3                                       
-1     0000a89e  B_Task_Ptr                               
-0     00083ae4  Board_init                               
-0     0008386f  C$$EXIT                                  
-0     00083ae8  C2000Ware_libraries_init                 
-0     0008363f  CMPSS_configFilterHigh                   
-0     00083677  CMPSS_configFilterLow                    
-0     000839e3  CPUTimer_setEmulationMode                
-0     000088f2  DCL_runDF22_C1                           
-0     00082fbc  Device_bootCPU2                          
-0     00082e50  Device_configureTMXAnalogTrim            
-0     00082e83  Device_enableAllPeripherals              
-0     00082e22  Device_enableUnbondedGPIOPullups         
-0     00082e05  Device_enableUnbondedGPIOPullupsFor100Pin
-0     00082df2  Device_enableUnbondedGPIOPullupsFor176Pin
-0     00082f61  Device_init                              
-0     00082e32  Device_initGPIO                          
+0     00082d3d  A0                                       
+0     00082d37  A1                                       
+1     0000a89e  A_Task_Ptr                               
+1     0000a89c  Alpha_State_Ptr                          
+0     00082d55  B0                                       
+0     00082d31  B1                                       
+0     00082d29  B2                                       
+0     00082b6f  B3                                       
+1     0000a8a0  B_Task_Ptr                               
+0     00083af2  Board_init                               
+0     0008387d  C$$EXIT                                  
+0     00083af6  C2000Ware_libraries_init                 
+0     0008364d  CMPSS_configFilterHigh                   
+0     00083685  CMPSS_configFilterLow                    
+0     000839f1  CPUTimer_setEmulationMode                
+0     000089ac  DCL_runDF22_C1                           
+0     00008974  DCL_runPI_C1                             
+0     000089dc  DCL_runPI_C4                             
+0     00082fca  Device_bootCPU2                          
+0     00082e5e  Device_configureTMXAnalogTrim            
+0     00082e91  Device_enableAllPeripherals              
+0     00082e30  Device_enableUnbondedGPIOPullups         
+0     00082e13  Device_enableUnbondedGPIOPullupsFor100Pin
+0     00082e00  Device_enableUnbondedGPIOPullupsFor176Pin
+0     00082f6f  Device_init                              
+0     00082e40  Device_initGPIO                          
 1     0000a96c  Example_Fail                             
 1     0000a96a  Example_PassCount                        
 1     0000a968  Example_Result                           
-0     00082df1  Example_done                             
-0     00082dec  Example_setResultFail                    
-0     00082de7  Example_setResultPass                    
-0     000087c9  Flash_initModule                         
-0     000836af  GPIO_setControllerCore                   
-0     0008378b  GPIO_setDirectionMode                    
-0     00083517  GPIO_setPadConfig                        
-0     000836e6  GPIO_setPinConfig                        
-0     0008371d  GPIO_setQualificationMode                
-0     0000818b  ISR1                                     
+0     00082dff  Example_done                             
+0     00082dfa  Example_setResultFail                    
+0     00082df5  Example_setResultPass                    
+0     0000884b  Flash_initModule                         
+0     000836bd  GPIO_setControllerCore                   
+0     00083799  GPIO_setDirectionMode                    
+0     00083525  GPIO_setPadConfig                        
+0     000836f4  GPIO_setPinConfig                        
+0     0008372b  GPIO_setQualificationMode                
+0     000081fb  ISR1                                     
 0     00008000  ISR2                                     
-0     000839b9  Interrupt_defaultHandler                 
-0     00083754  Interrupt_enable                         
-0     00083aa6  Interrupt_illegalOperationHandler        
-0     00083602  Interrupt_initModule                     
-0     00083905  Interrupt_initVectorTable                
-0     00083ab0  Interrupt_nmiHandler                     
-0     00083ae3  PinMux_init                              
-0     00086921  RamfuncsLoadEnd                          
-abs   00000921  RamfuncsLoadSize                         
+0     000839c7  Interrupt_defaultHandler                 
+0     00083762  Interrupt_enable                         
+0     00083ab4  Interrupt_illegalOperationHandler        
+0     00083610  Interrupt_initModule                     
+0     00083913  Interrupt_initVectorTable                
+0     00083abe  Interrupt_nmiHandler                     
+0     00083af1  PinMux_init                              
+0     00086a01  RamfuncsLoadEnd                          
+abs   00000a01  RamfuncsLoadSize                         
 0     00086000  RamfuncsLoadStart                        
-0     00008921  RamfuncsRunEnd                           
-abs   00000921  RamfuncsRunSize                          
+0     00008a01  RamfuncsRunEnd                           
+abs   00000a01  RamfuncsRunSize                          
 0     00008000  RamfuncsRunStart                         
-0     000088ed  SysCtl_delay                             
-0     00083569  SysCtl_getClock                          
-0     0008344d  SysCtl_getDeviceParametric               
-0     0008395a  SysCtl_getLowSpeedClock                  
-0     000835ba  SysCtl_selectOscSource                   
-0     00083335  SysCtl_selectXTAL                        
-0     0008312c  SysCtl_setClock                          
-0     000826ea  TTPLPFC_HAL_setPinsAsPWM                 
-0     00082c87  TTPLPFC_HAL_setupBoardProtection         
-0     00082a22  TTPLPFC_HAL_setupCMPSS                   
-0     00082732  TTPLPFC_HAL_setupInterrupt               
+0     0000896f  SysCtl_delay                             
+0     00083577  SysCtl_getClock                          
+0     0008345b  SysCtl_getDeviceParametric               
+0     00083968  SysCtl_getLowSpeedClock                  
+0     000835c8  SysCtl_selectOscSource                   
+0     00083343  SysCtl_selectXTAL                        
+0     0008313a  SysCtl_setClock                          
+0     00082aac  TTPLPFC_HAL_setPinsAsPWM                 
+0     0008294f  TTPLPFC_HAL_setupBoardProtection         
+0     000826ea  TTPLPFC_HAL_setupCMPSS                   
+0     00082af4  TTPLPFC_HAL_setupInterrupt               
 0     0008209f  TTPLPFC_HAL_setupPWM                     
 0     000825b2  TTPLPFC_HAL_setupTrigForADC              
-1     0000a85c  TTPLPFC_acSine                           
-1     0000a85e  TTPLPFC_acSine_Prev                      
-1     0000a840  TTPLPFC_ac_L_sensed_pu                   
-1     0000a842  TTPLPFC_ac_N_sensed_pu                   
-1     0000a834  TTPLPFC_ac_cur_ref_inst_prev_pu          
-1     0000a832  TTPLPFC_ac_cur_ref_inst_pu               
-1     0000a82c  TTPLPFC_ac_cur_ref_pu                    
-1     0000a828  TTPLPFC_ac_cur_sensed_pu                 
-1     0000a890  TTPLPFC_ac_sign_filtered                 
-1     0000a81a  TTPLPFC_ac_volRmsEma_sensed_Volts        
-1     0000a844  TTPLPFC_ac_vol_sensed_pu                 
-0     000827b3  TTPLPFC_autoStart                        
-1     0000a858  TTPLPFC_autoStartSlew                    
-1     0000a884  TTPLPFC_board_State                      
-1     0000a886  TTPLPFC_board_Status                     
+1     0000a85e  TTPLPFC_acSine                           
+1     0000a860  TTPLPFC_acSine_Prev                      
+1     0000a842  TTPLPFC_ac_L_sensed_pu                   
+1     0000a844  TTPLPFC_ac_N_sensed_pu                   
+1     0000a836  TTPLPFC_ac_cur_ref_inst_prev_pu          
+1     0000a834  TTPLPFC_ac_cur_ref_inst_pu               
+1     0000a82e  TTPLPFC_ac_cur_ref_pu                    
+1     0000a82a  TTPLPFC_ac_cur_sensed_pu                 
+1     0000a892  TTPLPFC_ac_sign_filtered                 
+1     0000a81c  TTPLPFC_ac_volRmsEma_sensed_Volts        
+1     0000a846  TTPLPFC_ac_vol_sensed_pu                 
+0     00082b75  TTPLPFC_autoStart                        
+1     0000a85a  TTPLPFC_autoStartSlew                    
+1     0000a886  TTPLPFC_board_State                      
+1     0000a888  TTPLPFC_board_Status                     
 0     0008262e  TTPLPFC_calibrateOffset                  
-1     0000a852  TTPLPFC_closeGiLoop                      
-1     0000a854  TTPLPFC_closeGvLoop                      
-1     0000a822  TTPLPFC_dbFED_SetValue_ticks             
-1     0000a826  TTPLPFC_dbRED_Max_ticks                  
-1     0000a824  TTPLPFC_dbRED_Min_ticks                  
-1     0000a820  TTPLPFC_dbRED_SetValue_Temp_ticks        
-1     0000a81e  TTPLPFC_dbRED_SetValue_ticks             
-1     0000a84c  TTPLPFC_dutyPU                           
-1     0000a84e  TTPLPFC_dutyPU_DC                        
-1     0000a85a  TTPLPFC_firstTimeGvLoop                  
+1     0000a854  TTPLPFC_closeGiLoop                      
+1     0000a856  TTPLPFC_closeGvLoop                      
+1     0000a824  TTPLPFC_dbFED_SetValue_ticks             
+1     0000a828  TTPLPFC_dbRED_Max_ticks                  
+1     0000a826  TTPLPFC_dbRED_Min_ticks                  
+1     0000a822  TTPLPFC_dbRED_SetValue_Temp_ticks        
+1     0000a820  TTPLPFC_dbRED_SetValue_ticks             
+1     0000a84e  TTPLPFC_dutyPU                           
+1     0000a850  TTPLPFC_dutyPU_DC                        
+1     0000a85c  TTPLPFC_firstTimeGvLoop                  
 1     0000a8d2  TTPLPFC_gi                               
-1     0000a87e  TTPLPFC_gi_out                           
-1     0000a882  TTPLPFC_gi_pi_ki                         
+1     0000a880  TTPLPFC_gi_out                           
+1     0000a884  TTPLPFC_gi_pi_ki                         
 0     000823dd  TTPLPFC_globalVariablesInit              
-1     0000a80e  TTPLPFC_guiACFreq_Hz                     
-1     0000a816  TTPLPFC_guiFreqAvg_Hz                    
-1     0000a872  TTPLPFC_guiIL_Amps                       
-1     0000a812  TTPLPFC_guiIrms_Amps                     
-1     0000a874  TTPLPFC_guiPowerFactor                   
-1     0000a810  TTPLPFC_guiPrms_W                        
-1     0000a876  TTPLPFC_guiVA_VA                         
-1     0000a814  TTPLPFC_guiVavg_Volts                    
+1     0000a810  TTPLPFC_guiACFreq_Hz                     
+1     0000a818  TTPLPFC_guiFreqAvg_Hz                    
+1     0000a874  TTPLPFC_guiIL_Amps                       
+1     0000a814  TTPLPFC_guiIrms_Amps                     
+1     0000a876  TTPLPFC_guiPowerFactor                   
+1     0000a812  TTPLPFC_guiPrms_W                        
+1     0000a878  TTPLPFC_guiVA_VA                         
+1     0000a816  TTPLPFC_guiVavg_Volts                    
 1     0000a80a  TTPLPFC_guiVbusMax_Volts                 
 1     0000a808  TTPLPFC_guiVbus_Volts                    
-1     0000a818  TTPLPFC_guiVema_Volts                    
-1     0000a81c  TTPLPFC_guiVin_Volts                     
+1     0000a81a  TTPLPFC_guiVema_Volts                    
+1     0000a81e  TTPLPFC_guiVin_Volts                     
 1     0000a80c  TTPLPFC_guiVrms_Volts                    
+1     0000a80e  TTPLPFC_guiVrms_Volts_pu                 
 1     0000a8e8  TTPLPFC_gv                               
-1     0000a880  TTPLPFC_gv_out                           
-1     0000a830  TTPLPFC_iLMeasOffset_pu                  
-1     0000a82e  TTPLPFC_iLMeasScaled_Amps                
-1     0000a82a  TTPLPFC_iLVrefMeas_pu                    
-1     0000a86e  TTPLPFC_inductor_voltage_drop_feedforward
+1     0000a882  TTPLPFC_gv_out                           
+1     0000a832  TTPLPFC_iLMeasOffset_pu                  
+1     0000a830  TTPLPFC_iLMeasScaled_Amps                
+1     0000a82c  TTPLPFC_iLVrefMeas_pu                    
+1     0000a870  TTPLPFC_inductor_voltage_drop_feedforward
 1     0000a807  TTPLPFC_initializationFlag               
-1     0000a896  TTPLPFC_k1                               
-1     0000a898  TTPLPFC_k2                               
-1     0000a868  TTPLPFC_nonLinearVoltageLoopFlag         
-1     0000a8a0  TTPLPFC_notch1                           
+1     0000a898  TTPLPFC_k1                               
+1     0000a89a  TTPLPFC_k2                               
+1     0000a86a  TTPLPFC_nonLinearVoltageLoopFlag         
+1     0000a8a2  TTPLPFC_notch1                           
 1     0000a8c0  TTPLPFC_notch2                           
-1     0000a894  TTPLPFC_phase2ScaleFactor                
-1     0000a888  TTPLPFC_pwm_SwState                      
-1     0000a856  TTPLPFC_relayConnect                     
+1     0000a896  TTPLPFC_phase2ScaleFactor                
+1     0000a88a  TTPLPFC_pwm_SwState                      
+1     0000a858  TTPLPFC_relayConnect                     
 1     0000a805  TTPLPFC_relay_count                      
 1     0000a804  TTPLPFC_rxEventSts                       
 0     000822d5  TTPLPFC_setupADC                         
 0     00082345  TTPLPFC_setupProfilingGPIO               
 0     00082360  TTPLPFC_setupRelayGPIO                   
-1     0000a87c  TTPLPFC_softStartDeadBandFED_ticks       
-1     0000a878  TTPLPFC_softStartDuty_ticks              
+1     0000a87e  TTPLPFC_softStartDeadBandFED_ticks       
+1     0000a87a  TTPLPFC_softStartDuty_ticks              
 1     0000a900  TTPLPFC_spll1                            
-1     0000a88e  TTPLPFC_spll_cosine                      
-1     0000a88c  TTPLPFC_spll_sine                        
+1     0000a890  TTPLPFC_spll_cosine                      
+1     0000a88e  TTPLPFC_spll_sine                        
 1     0000a960  TTPLPFC_stateSlew                        
-1     0000a87a  TTPLPFC_stateSlewMax                     
-1     0000a850  TTPLPFC_thetaOffset_pu                   
-1     0000a864  TTPLPFC_threshold_NZC1                   
-1     0000a866  TTPLPFC_threshold_NZC2                   
-1     0000a860  TTPLPFC_threshold_PZC1                   
-1     0000a862  TTPLPFC_threshold_PZC2                   
+1     0000a87c  TTPLPFC_stateSlewMax                     
+1     0000a852  TTPLPFC_thetaOffset_pu                   
+1     0000a866  TTPLPFC_threshold_NZC1                   
+1     0000a868  TTPLPFC_threshold_NZC2                   
+1     0000a862  TTPLPFC_threshold_PZC1                   
+1     0000a864  TTPLPFC_threshold_PZC2                   
 1     0000a803  TTPLPFC_txEventSts                       
-1     0000a846  TTPLPFC_vACLMeasOffset_pu                
-1     0000a84a  TTPLPFC_vACMeasOffset_pu                 
-1     0000a848  TTPLPFC_vACNMeasOffset_pu                
-1     0000a86c  TTPLPFC_vACRmsMeasAvg_pu                 
-1     0000a86a  TTPLPFC_vBusAvg_pu                       
-1     0000a892  TTPLPFC_vBusError_pu                     
+1     0000a848  TTPLPFC_vACLMeasOffset_pu                
+1     0000a84c  TTPLPFC_vACMeasOffset_pu                 
+1     0000a84a  TTPLPFC_vACNMeasOffset_pu                
+1     0000a86e  TTPLPFC_vACRmsMeasAvg_pu                 
+1     0000a86c  TTPLPFC_vBusAvg_pu                       
+1     0000a894  TTPLPFC_vBusError_pu                     
 1     0000a962  TTPLPFC_vBusMeasBuffIndex                
 1     0000a942  TTPLPFC_vBusMeasBuff_pu                  
-1     0000a88a  TTPLPFC_vBusMeasFiltered_pu              
-1     0000a838  TTPLPFC_vBusMeasOffset_pu                
-1     0000a870  TTPLPFC_vBusRefSlewed_pu                 
-1     0000a83a  TTPLPFC_vBusRef_pu                       
-1     0000a83c  TTPLPFC_vBus_sensedFiltered_notch1       
-1     0000a83e  TTPLPFC_vBus_sensedFiltered_notch2       
-1     0000a836  TTPLPFC_vBus_sensed_pu                   
-0     000837bc  XBAR_setEPWMMuxConfig                    
-0     00083b04  __TI_CINIT_Base                          
-0     00083b0c  __TI_CINIT_Limit                         
-0     00083b0c  __TI_CINIT_Warm                          
-0     00083afa  __TI_Handler_Table_Base                  
-0     00083b00  __TI_Handler_Table_Limit                 
+1     0000a88c  TTPLPFC_vBusMeasFiltered_pu              
+1     0000a83a  TTPLPFC_vBusMeasOffset_pu                
+1     0000a872  TTPLPFC_vBusRefSlewed_pu                 
+1     0000a83c  TTPLPFC_vBusRef_pu                       
+1     0000a83e  TTPLPFC_vBus_sensedFiltered_notch1       
+1     0000a840  TTPLPFC_vBus_sensedFiltered_notch2       
+1     0000a838  TTPLPFC_vBus_sensed_pu                   
+0     000837ca  XBAR_setEPWMMuxConfig                    
+0     00083b0c  __TI_CINIT_Base                          
+0     00083b14  __TI_CINIT_Limit                         
+0     00083b14  __TI_CINIT_Warm                          
+0     00083b02  __TI_Handler_Table_Base                  
+0     00083b08  __TI_Handler_Table_Limit                 
 1     00000500  __TI_STACK_END                           
 abs   00000100  __TI_STACK_SIZE                          
-0     00083844  __TI_auto_init_nobinit_nopinit           
+0     00083852  __TI_auto_init_nobinit_nopinit           
 1     0000a970  __TI_cleanup_ptr                         
-0     000837eb  __TI_decompress_lzss                     
-0     00083ad4  __TI_decompress_none                     
+0     000837f9  __TI_decompress_lzss                     
+0     00083ae2  __TI_decompress_none                     
 1     0000a972  __TI_dtors_ptr                           
 1     0000a96e  __TI_enable_exit_profile_output          
 abs   ffffffff  __TI_pprof_out_hndl                      
 abs   ffffffff  __TI_prof_data_size                      
 abs   ffffffff  __TI_prof_data_start                     
-0     00083a82  __TI_zero_init_nomemset                  
-0     000833c5  __c28xabi_divf                           
+0     00083a90  __TI_zero_init_nomemset                  
+0     000833d3  __c28xabi_divf                           
 n/a   UNDEFED   __c_args__                               
-0     00082de4  __error__                                
+0     00082df2  __error__                                
 1     00000400  __stack                                  
-0     00083a8f  _args_main                               
-0     000839a2  _c_int00                                 
+0     00083a9d  _args_main                               
+0     000839b0  _c_int00                                 
 1     0000a974  _lock                                    
-0     00083acb  _nop                                     
-0     00083ac7  _register_lock                           
-0     00083ac3  _register_unlock                         
-0     00083ae9  _system_post_cinit                       
-0     00083ae6  _system_pre_init                         
+0     00083ad9  _nop                                     
+0     00083ad5  _register_lock                           
+0     00083ad1  _register_unlock                         
+0     00083af7  _system_post_cinit                       
+0     00083af4  _system_pre_init                         
 1     0000a976  _unlock                                  
-0     0008386f  abort                                    
+0     0008387d  abort                                    
 0     00080000  code_start                               
 0     0008236e  computeNotchFltrCoeff                    
 0     00082000  cputimer_init                            
 1     0000a95f  data_ready_flag                          
-0     00083871  exit                                     
+0     0008387f  exit                                     
 1     0000a806  i                                        
-0     0008299e  main                                     
-0     00083923  memcpy                                   
+0     00082d6d  main                                     
+0     00083931  memcpy                                   
 1     0000a95e  sample_counter                           
 1     0000a966  sum_squares_ac_pu                        
-0     000834b5  tanf                                     
+0     000834c3  tanf                                     
 1     0000a964  temp_sum_squares_ac_pu                   
 1     0000a956  vTimer0                                  
 1     0000a95a  vTimer1                                  
@@ -594,11 +604,13 @@ page  address   name
 ----  -------   ----                                     
 0     00008000  ISR2                                     
 0     00008000  RamfuncsRunStart                         
-0     0000818b  ISR1                                     
-0     000087c9  Flash_initModule                         
-0     000088ed  SysCtl_delay                             
-0     000088f2  DCL_runDF22_C1                           
-0     00008921  RamfuncsRunEnd                           
+0     000081fb  ISR1                                     
+0     0000884b  Flash_initModule                         
+0     0000896f  SysCtl_delay                             
+0     00008974  DCL_runPI_C1                             
+0     000089ac  DCL_runDF22_C1                           
+0     000089dc  DCL_runPI_C4                             
+0     00008a01  RamfuncsRunEnd                           
 0     00080000  code_start                               
 0     00082000  cputimer_init                            
 0     0008209f  TTPLPFC_HAL_setupPWM                     
@@ -609,78 +621,78 @@ page  address   name
 0     000823dd  TTPLPFC_globalVariablesInit              
 0     000825b2  TTPLPFC_HAL_setupTrigForADC              
 0     0008262e  TTPLPFC_calibrateOffset                  
-0     000826ea  TTPLPFC_HAL_setPinsAsPWM                 
-0     00082732  TTPLPFC_HAL_setupInterrupt               
-0     000827ad  B3                                       
-0     000827b3  TTPLPFC_autoStart                        
-0     0008295a  B2                                       
-0     00082962  B1                                       
-0     00082968  A1                                       
-0     0008296e  A0                                       
-0     00082986  B0                                       
-0     0008299e  main                                     
-0     00082a22  TTPLPFC_HAL_setupCMPSS                   
-0     00082c87  TTPLPFC_HAL_setupBoardProtection         
-0     00082de4  __error__                                
-0     00082de7  Example_setResultPass                    
-0     00082dec  Example_setResultFail                    
-0     00082df1  Example_done                             
-0     00082df2  Device_enableUnbondedGPIOPullupsFor176Pin
-0     00082e05  Device_enableUnbondedGPIOPullupsFor100Pin
-0     00082e22  Device_enableUnbondedGPIOPullups         
-0     00082e32  Device_initGPIO                          
-0     00082e50  Device_configureTMXAnalogTrim            
-0     00082e83  Device_enableAllPeripherals              
-0     00082f61  Device_init                              
-0     00082fbc  Device_bootCPU2                          
-0     0008312c  SysCtl_setClock                          
-0     00083335  SysCtl_selectXTAL                        
-0     000833c5  __c28xabi_divf                           
-0     0008344d  SysCtl_getDeviceParametric               
-0     000834b5  tanf                                     
-0     00083517  GPIO_setPadConfig                        
-0     00083569  SysCtl_getClock                          
-0     000835ba  SysCtl_selectOscSource                   
-0     00083602  Interrupt_initModule                     
-0     0008363f  CMPSS_configFilterHigh                   
-0     00083677  CMPSS_configFilterLow                    
-0     000836af  GPIO_setControllerCore                   
-0     000836e6  GPIO_setPinConfig                        
-0     0008371d  GPIO_setQualificationMode                
-0     00083754  Interrupt_enable                         
-0     0008378b  GPIO_setDirectionMode                    
-0     000837bc  XBAR_setEPWMMuxConfig                    
-0     000837eb  __TI_decompress_lzss                     
-0     00083844  __TI_auto_init_nobinit_nopinit           
-0     0008386f  C$$EXIT                                  
-0     0008386f  abort                                    
-0     00083871  exit                                     
-0     00083905  Interrupt_initVectorTable                
-0     00083923  memcpy                                   
-0     0008395a  SysCtl_getLowSpeedClock                  
-0     000839a2  _c_int00                                 
-0     000839b9  Interrupt_defaultHandler                 
-0     000839e3  CPUTimer_setEmulationMode                
-0     00083a82  __TI_zero_init_nomemset                  
-0     00083a8f  _args_main                               
-0     00083aa6  Interrupt_illegalOperationHandler        
-0     00083ab0  Interrupt_nmiHandler                     
-0     00083ac3  _register_unlock                         
-0     00083ac7  _register_lock                           
-0     00083acb  _nop                                     
-0     00083ad4  __TI_decompress_none                     
-0     00083ae3  PinMux_init                              
-0     00083ae4  Board_init                               
-0     00083ae6  _system_pre_init                         
-0     00083ae8  C2000Ware_libraries_init                 
-0     00083ae9  _system_post_cinit                       
-0     00083afa  __TI_Handler_Table_Base                  
-0     00083b00  __TI_Handler_Table_Limit                 
-0     00083b04  __TI_CINIT_Base                          
-0     00083b0c  __TI_CINIT_Limit                         
-0     00083b0c  __TI_CINIT_Warm                          
+0     000826ea  TTPLPFC_HAL_setupCMPSS                   
+0     0008294f  TTPLPFC_HAL_setupBoardProtection         
+0     00082aac  TTPLPFC_HAL_setPinsAsPWM                 
+0     00082af4  TTPLPFC_HAL_setupInterrupt               
+0     00082b6f  B3                                       
+0     00082b75  TTPLPFC_autoStart                        
+0     00082d29  B2                                       
+0     00082d31  B1                                       
+0     00082d37  A1                                       
+0     00082d3d  A0                                       
+0     00082d55  B0                                       
+0     00082d6d  main                                     
+0     00082df2  __error__                                
+0     00082df5  Example_setResultPass                    
+0     00082dfa  Example_setResultFail                    
+0     00082dff  Example_done                             
+0     00082e00  Device_enableUnbondedGPIOPullupsFor176Pin
+0     00082e13  Device_enableUnbondedGPIOPullupsFor100Pin
+0     00082e30  Device_enableUnbondedGPIOPullups         
+0     00082e40  Device_initGPIO                          
+0     00082e5e  Device_configureTMXAnalogTrim            
+0     00082e91  Device_enableAllPeripherals              
+0     00082f6f  Device_init                              
+0     00082fca  Device_bootCPU2                          
+0     0008313a  SysCtl_setClock                          
+0     00083343  SysCtl_selectXTAL                        
+0     000833d3  __c28xabi_divf                           
+0     0008345b  SysCtl_getDeviceParametric               
+0     000834c3  tanf                                     
+0     00083525  GPIO_setPadConfig                        
+0     00083577  SysCtl_getClock                          
+0     000835c8  SysCtl_selectOscSource                   
+0     00083610  Interrupt_initModule                     
+0     0008364d  CMPSS_configFilterHigh                   
+0     00083685  CMPSS_configFilterLow                    
+0     000836bd  GPIO_setControllerCore                   
+0     000836f4  GPIO_setPinConfig                        
+0     0008372b  GPIO_setQualificationMode                
+0     00083762  Interrupt_enable                         
+0     00083799  GPIO_setDirectionMode                    
+0     000837ca  XBAR_setEPWMMuxConfig                    
+0     000837f9  __TI_decompress_lzss                     
+0     00083852  __TI_auto_init_nobinit_nopinit           
+0     0008387d  C$$EXIT                                  
+0     0008387d  abort                                    
+0     0008387f  exit                                     
+0     00083913  Interrupt_initVectorTable                
+0     00083931  memcpy                                   
+0     00083968  SysCtl_getLowSpeedClock                  
+0     000839b0  _c_int00                                 
+0     000839c7  Interrupt_defaultHandler                 
+0     000839f1  CPUTimer_setEmulationMode                
+0     00083a90  __TI_zero_init_nomemset                  
+0     00083a9d  _args_main                               
+0     00083ab4  Interrupt_illegalOperationHandler        
+0     00083abe  Interrupt_nmiHandler                     
+0     00083ad1  _register_unlock                         
+0     00083ad5  _register_lock                           
+0     00083ad9  _nop                                     
+0     00083ae2  __TI_decompress_none                     
+0     00083af1  PinMux_init                              
+0     00083af2  Board_init                               
+0     00083af4  _system_pre_init                         
+0     00083af6  C2000Ware_libraries_init                 
+0     00083af7  _system_post_cinit                       
+0     00083b02  __TI_Handler_Table_Base                  
+0     00083b08  __TI_Handler_Table_Limit                 
+0     00083b0c  __TI_CINIT_Base                          
+0     00083b14  __TI_CINIT_Limit                         
+0     00083b14  __TI_CINIT_Warm                          
 0     00086000  RamfuncsLoadStart                        
-0     00086921  RamfuncsLoadEnd                          
+0     00086a01  RamfuncsLoadEnd                          
 1     00000400  __stack                                  
 1     00000500  __TI_STACK_END                           
 1     0000a803  TTPLPFC_txEventSts                       
@@ -691,80 +703,81 @@ page  address   name
 1     0000a808  TTPLPFC_guiVbus_Volts                    
 1     0000a80a  TTPLPFC_guiVbusMax_Volts                 
 1     0000a80c  TTPLPFC_guiVrms_Volts                    
-1     0000a80e  TTPLPFC_guiACFreq_Hz                     
-1     0000a810  TTPLPFC_guiPrms_W                        
-1     0000a812  TTPLPFC_guiIrms_Amps                     
-1     0000a814  TTPLPFC_guiVavg_Volts                    
-1     0000a816  TTPLPFC_guiFreqAvg_Hz                    
-1     0000a818  TTPLPFC_guiVema_Volts                    
-1     0000a81a  TTPLPFC_ac_volRmsEma_sensed_Volts        
-1     0000a81c  TTPLPFC_guiVin_Volts                     
-1     0000a81e  TTPLPFC_dbRED_SetValue_ticks             
-1     0000a820  TTPLPFC_dbRED_SetValue_Temp_ticks        
-1     0000a822  TTPLPFC_dbFED_SetValue_ticks             
-1     0000a824  TTPLPFC_dbRED_Min_ticks                  
-1     0000a826  TTPLPFC_dbRED_Max_ticks                  
-1     0000a828  TTPLPFC_ac_cur_sensed_pu                 
-1     0000a82a  TTPLPFC_iLVrefMeas_pu                    
-1     0000a82c  TTPLPFC_ac_cur_ref_pu                    
-1     0000a82e  TTPLPFC_iLMeasScaled_Amps                
-1     0000a830  TTPLPFC_iLMeasOffset_pu                  
-1     0000a832  TTPLPFC_ac_cur_ref_inst_pu               
-1     0000a834  TTPLPFC_ac_cur_ref_inst_prev_pu          
-1     0000a836  TTPLPFC_vBus_sensed_pu                   
-1     0000a838  TTPLPFC_vBusMeasOffset_pu                
-1     0000a83a  TTPLPFC_vBusRef_pu                       
-1     0000a83c  TTPLPFC_vBus_sensedFiltered_notch1       
-1     0000a83e  TTPLPFC_vBus_sensedFiltered_notch2       
-1     0000a840  TTPLPFC_ac_L_sensed_pu                   
-1     0000a842  TTPLPFC_ac_N_sensed_pu                   
-1     0000a844  TTPLPFC_ac_vol_sensed_pu                 
-1     0000a846  TTPLPFC_vACLMeasOffset_pu                
-1     0000a848  TTPLPFC_vACNMeasOffset_pu                
-1     0000a84a  TTPLPFC_vACMeasOffset_pu                 
-1     0000a84c  TTPLPFC_dutyPU                           
-1     0000a84e  TTPLPFC_dutyPU_DC                        
-1     0000a850  TTPLPFC_thetaOffset_pu                   
-1     0000a852  TTPLPFC_closeGiLoop                      
-1     0000a854  TTPLPFC_closeGvLoop                      
-1     0000a856  TTPLPFC_relayConnect                     
-1     0000a858  TTPLPFC_autoStartSlew                    
-1     0000a85a  TTPLPFC_firstTimeGvLoop                  
-1     0000a85c  TTPLPFC_acSine                           
-1     0000a85e  TTPLPFC_acSine_Prev                      
-1     0000a860  TTPLPFC_threshold_PZC1                   
-1     0000a862  TTPLPFC_threshold_PZC2                   
-1     0000a864  TTPLPFC_threshold_NZC1                   
-1     0000a866  TTPLPFC_threshold_NZC2                   
-1     0000a868  TTPLPFC_nonLinearVoltageLoopFlag         
-1     0000a86a  TTPLPFC_vBusAvg_pu                       
-1     0000a86c  TTPLPFC_vACRmsMeasAvg_pu                 
-1     0000a86e  TTPLPFC_inductor_voltage_drop_feedforward
-1     0000a870  TTPLPFC_vBusRefSlewed_pu                 
-1     0000a872  TTPLPFC_guiIL_Amps                       
-1     0000a874  TTPLPFC_guiPowerFactor                   
-1     0000a876  TTPLPFC_guiVA_VA                         
-1     0000a878  TTPLPFC_softStartDuty_ticks              
-1     0000a87a  TTPLPFC_stateSlewMax                     
-1     0000a87c  TTPLPFC_softStartDeadBandFED_ticks       
-1     0000a87e  TTPLPFC_gi_out                           
-1     0000a880  TTPLPFC_gv_out                           
-1     0000a882  TTPLPFC_gi_pi_ki                         
-1     0000a884  TTPLPFC_board_State                      
-1     0000a886  TTPLPFC_board_Status                     
-1     0000a888  TTPLPFC_pwm_SwState                      
-1     0000a88a  TTPLPFC_vBusMeasFiltered_pu              
-1     0000a88c  TTPLPFC_spll_sine                        
-1     0000a88e  TTPLPFC_spll_cosine                      
-1     0000a890  TTPLPFC_ac_sign_filtered                 
-1     0000a892  TTPLPFC_vBusError_pu                     
-1     0000a894  TTPLPFC_phase2ScaleFactor                
-1     0000a896  TTPLPFC_k1                               
-1     0000a898  TTPLPFC_k2                               
-1     0000a89a  Alpha_State_Ptr                          
-1     0000a89c  A_Task_Ptr                               
-1     0000a89e  B_Task_Ptr                               
-1     0000a8a0  TTPLPFC_notch1                           
+1     0000a80e  TTPLPFC_guiVrms_Volts_pu                 
+1     0000a810  TTPLPFC_guiACFreq_Hz                     
+1     0000a812  TTPLPFC_guiPrms_W                        
+1     0000a814  TTPLPFC_guiIrms_Amps                     
+1     0000a816  TTPLPFC_guiVavg_Volts                    
+1     0000a818  TTPLPFC_guiFreqAvg_Hz                    
+1     0000a81a  TTPLPFC_guiVema_Volts                    
+1     0000a81c  TTPLPFC_ac_volRmsEma_sensed_Volts        
+1     0000a81e  TTPLPFC_guiVin_Volts                     
+1     0000a820  TTPLPFC_dbRED_SetValue_ticks             
+1     0000a822  TTPLPFC_dbRED_SetValue_Temp_ticks        
+1     0000a824  TTPLPFC_dbFED_SetValue_ticks             
+1     0000a826  TTPLPFC_dbRED_Min_ticks                  
+1     0000a828  TTPLPFC_dbRED_Max_ticks                  
+1     0000a82a  TTPLPFC_ac_cur_sensed_pu                 
+1     0000a82c  TTPLPFC_iLVrefMeas_pu                    
+1     0000a82e  TTPLPFC_ac_cur_ref_pu                    
+1     0000a830  TTPLPFC_iLMeasScaled_Amps                
+1     0000a832  TTPLPFC_iLMeasOffset_pu                  
+1     0000a834  TTPLPFC_ac_cur_ref_inst_pu               
+1     0000a836  TTPLPFC_ac_cur_ref_inst_prev_pu          
+1     0000a838  TTPLPFC_vBus_sensed_pu                   
+1     0000a83a  TTPLPFC_vBusMeasOffset_pu                
+1     0000a83c  TTPLPFC_vBusRef_pu                       
+1     0000a83e  TTPLPFC_vBus_sensedFiltered_notch1       
+1     0000a840  TTPLPFC_vBus_sensedFiltered_notch2       
+1     0000a842  TTPLPFC_ac_L_sensed_pu                   
+1     0000a844  TTPLPFC_ac_N_sensed_pu                   
+1     0000a846  TTPLPFC_ac_vol_sensed_pu                 
+1     0000a848  TTPLPFC_vACLMeasOffset_pu                
+1     0000a84a  TTPLPFC_vACNMeasOffset_pu                
+1     0000a84c  TTPLPFC_vACMeasOffset_pu                 
+1     0000a84e  TTPLPFC_dutyPU                           
+1     0000a850  TTPLPFC_dutyPU_DC                        
+1     0000a852  TTPLPFC_thetaOffset_pu                   
+1     0000a854  TTPLPFC_closeGiLoop                      
+1     0000a856  TTPLPFC_closeGvLoop                      
+1     0000a858  TTPLPFC_relayConnect                     
+1     0000a85a  TTPLPFC_autoStartSlew                    
+1     0000a85c  TTPLPFC_firstTimeGvLoop                  
+1     0000a85e  TTPLPFC_acSine                           
+1     0000a860  TTPLPFC_acSine_Prev                      
+1     0000a862  TTPLPFC_threshold_PZC1                   
+1     0000a864  TTPLPFC_threshold_PZC2                   
+1     0000a866  TTPLPFC_threshold_NZC1                   
+1     0000a868  TTPLPFC_threshold_NZC2                   
+1     0000a86a  TTPLPFC_nonLinearVoltageLoopFlag         
+1     0000a86c  TTPLPFC_vBusAvg_pu                       
+1     0000a86e  TTPLPFC_vACRmsMeasAvg_pu                 
+1     0000a870  TTPLPFC_inductor_voltage_drop_feedforward
+1     0000a872  TTPLPFC_vBusRefSlewed_pu                 
+1     0000a874  TTPLPFC_guiIL_Amps                       
+1     0000a876  TTPLPFC_guiPowerFactor                   
+1     0000a878  TTPLPFC_guiVA_VA                         
+1     0000a87a  TTPLPFC_softStartDuty_ticks              
+1     0000a87c  TTPLPFC_stateSlewMax                     
+1     0000a87e  TTPLPFC_softStartDeadBandFED_ticks       
+1     0000a880  TTPLPFC_gi_out                           
+1     0000a882  TTPLPFC_gv_out                           
+1     0000a884  TTPLPFC_gi_pi_ki                         
+1     0000a886  TTPLPFC_board_State                      
+1     0000a888  TTPLPFC_board_Status                     
+1     0000a88a  TTPLPFC_pwm_SwState                      
+1     0000a88c  TTPLPFC_vBusMeasFiltered_pu              
+1     0000a88e  TTPLPFC_spll_sine                        
+1     0000a890  TTPLPFC_spll_cosine                      
+1     0000a892  TTPLPFC_ac_sign_filtered                 
+1     0000a894  TTPLPFC_vBusError_pu                     
+1     0000a896  TTPLPFC_phase2ScaleFactor                
+1     0000a898  TTPLPFC_k1                               
+1     0000a89a  TTPLPFC_k2                               
+1     0000a89c  Alpha_State_Ptr                          
+1     0000a89e  A_Task_Ptr                               
+1     0000a8a0  B_Task_Ptr                               
+1     0000a8a2  TTPLPFC_notch1                           
 1     0000a8c0  TTPLPFC_notch2                           
 1     0000a8d2  TTPLPFC_gi                               
 1     0000a8e8  TTPLPFC_gv                               
@@ -787,11 +800,11 @@ page  address   name
 1     0000a974  _lock                                    
 1     0000a976  _unlock                                  
 abs   00000100  __TI_STACK_SIZE                          
-abs   00000921  RamfuncsLoadSize                         
-abs   00000921  RamfuncsRunSize                          
+abs   00000a01  RamfuncsLoadSize                         
+abs   00000a01  RamfuncsRunSize                          
 abs   ffffffff  __TI_pprof_out_hndl                      
 abs   ffffffff  __TI_prof_data_size                      
 abs   ffffffff  __TI_prof_data_start                     
 n/a   UNDEFED   __c_args__                               
 
-[201 symbols]
+[204 symbols]
